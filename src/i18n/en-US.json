@@ -1,0 +1,9 @@
+{
+  "meta.title": "Grid",
+  "meta.description": "Responsive grid container with equal columns.",
+  "props.columns": "Fixed column count.",
+  "props.gap": "Gap.",
+  "props.minItemWidth": "Minimum item width; enables auto-fit.",
+  "slots.default": "Children.",
+  "examples.BasicDemo": "Basic usage"
+}
