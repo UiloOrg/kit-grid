@@ -39,17 +39,17 @@ import { UGrid } from '@uilo/kit-grid';
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `columns?` | `number` | `2` | Fixed column count. |
-| `gap?` | `GridGap` | `'md'` | Gap. |
-| `minItemWidth?` | `string` | `—` | Minimum item width; enables auto-fit. |
+| Prop            | Type      | Default | Description                           |
+| --------------- | --------- | ------- | ------------------------------------- |
+| `columns?`      | `number`  | `2`     | Fixed column count.                   |
+| `gap?`          | `GridGap` | `'md'`  | Gap.                                  |
+| `minItemWidth?` | `string`  | `—`     | Minimum item width; enables auto-fit. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| `default` | Children. |
+| Slot      | Description |
+| --------- | ----------- |
+| `default` | Children.   |
 
 ## Examples
 
