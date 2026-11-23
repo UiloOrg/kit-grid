@@ -54,3 +54,4 @@ import { UGrid } from '@uilo/kit-grid';
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Responsive columns

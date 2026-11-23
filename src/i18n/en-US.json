@@ -1,9 +1,20 @@
 {
   "meta.title": "Grid",
-  "meta.description": "Responsive grid container with equal columns.",
-  "props.columns": "Fixed column count.",
-  "props.gap": "Gap.",
-  "props.minItemWidth": "Minimum item width; enables auto-fit.",
-  "slots.default": "Children.",
-  "examples.BasicDemo": "Basic usage"
+  "meta.description": "24-column responsive grid: rows control gutter and alignment, columns control span, offset, push, pull and breakpoints.",
+  "props.gutter": "Gutter in pixels.",
+  "props.justify": "Main-axis alignment.",
+  "props.align": "Cross-axis alignment.",
+  "props.tag": "Root element tag.",
+  "props.span": "Column span (0–24).",
+  "props.offset": "Left offset in columns.",
+  "props.push": "Push right in columns.",
+  "props.pull": "Pull left in columns.",
+  "props.xs": "Extra small screens (<768px).",
+  "props.sm": "Small screens (≥768px).",
+  "props.md": "Medium screens (≥992px).",
+  "props.lg": "Large screens (≥1200px).",
+  "props.xl": "Extra large screens (≥1920px).",
+  "slots.default": "Grid row or column content.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Gutter, offset and responsive"
 }

@@ -1,11 +1,22 @@
 <script setup lang="ts">
-import { UGrid } from '@uilo/kit-grid';
+import { UGrid, UGridCol } from '@uilo/kit-grid';
 </script>
 
 <template>
-  <UGrid :columns="3" gap="md">
-    <span>一</span>
-    <span>二</span>
-    <span>三</span>
+  <UGrid :gutter="16">
+    <UGridCol v-for="item in 4" :key="item" :span="6">
+      <div class="grid-cell">span 6</div>
+    </UGridCol>
   </UGrid>
 </template>
+
+<style scoped>
+.grid-cell {
+  padding: var(--uilo-space-3);
+  color: var(--uilo-color-brand-700);
+  text-align: center;
+  background: var(--uilo-color-brand-100);
+  border: 1px solid var(--uilo-color-brand-200);
+  border-radius: var(--uilo-radius-md);
+}
+</style>

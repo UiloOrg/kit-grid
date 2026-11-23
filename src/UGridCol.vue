@@ -1,0 +1,123 @@
+<script setup lang="ts">
+import { computed, inject, toValue, type CSSProperties } from 'vue';
+
+import { GRID_GUTTER, type GridGutter } from './grid-context';
+
+import type {
+  GridBreakpoint,
+  GridResponsive,
+  GridResponsiveValue,
+  Slots,
+  UGridColProps,
+} from './grid.types';
+
+const props = withDefaults(defineProps<UGridColProps>(), {
+  span: 24,
+  offset: 0,
+  push: 0,
+  pull: 0,
+  tag: 'div',
+});
+defineSlots<Slots>();
+
+const gutter = inject<GridGutter>(GRID_GUTTER, 0);
+const clamp = (value: number): number => Math.min(24, Math.max(0, value));
+
+const BASE_PROPS = ['span', 'offset', 'push', 'pull'] as const;
+const BREAKPOINTS: GridBreakpoint[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+
+const colStyle = computed<CSSProperties>(() => {
+  const half = toValue(gutter) / 2;
+  const style: Record<string, string | number> = {
+    paddingLeft: `${half}px`,
+    paddingRight: `${half}px`,
+    '--uilo-col-span': clamp(props.span),
+    '--uilo-col-offset': clamp(props.offset),
+    '--uilo-col-push': clamp(props.push),
+    '--uilo-col-pull': clamp(props.pull),
+  };
+  for (const breakpoint of BREAKPOINTS) {
+    const value = props[breakpoint] as GridResponsiveValue | undefined;
+    if (value === undefined) continue;
+    if (typeof value === 'number') {
+      style[`--uilo-col-${breakpoint}-span`] = clamp(value);
+      continue;
+    }
+    for (const key of BASE_PROPS) {
+      const responsive = value as GridResponsive;
+      if (responsive[key] !== undefined) {
+        style[`--uilo-col-${breakpoint}-${key}`] = clamp(responsive[key]);
+      }
+    }
+  }
+  return style as CSSProperties;
+});
+</script>
+
+<template>
+  <component :is="tag" class="u-grid-col" :style="colStyle">
+    <slot />
+  </component>
+</template>
+
+<style scoped>
+.u-grid-col {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 calc(var(--uilo-col-span) / 24 * 100%);
+  max-width: calc(var(--uilo-col-span) / 24 * 100%);
+  margin-left: calc(var(--uilo-col-offset) / 24 * 100%);
+  left: calc(var(--uilo-col-push) / 24 * 100%);
+  right: calc(var(--uilo-col-pull) / 24 * 100%);
+}
+
+@media (width < 768px) {
+  .u-grid-col {
+    flex-basis: calc(var(--uilo-col-xs-span, var(--uilo-col-span)) / 24 * 100%);
+    max-width: calc(var(--uilo-col-xs-span, var(--uilo-col-span)) / 24 * 100%);
+    margin-left: calc(var(--uilo-col-xs-offset, var(--uilo-col-offset)) / 24 * 100%);
+    left: calc(var(--uilo-col-xs-push, var(--uilo-col-push)) / 24 * 100%);
+    right: calc(var(--uilo-col-xs-pull, var(--uilo-col-pull)) / 24 * 100%);
+  }
+}
+
+@media (width >= 768px) {
+  .u-grid-col {
+    flex-basis: calc(var(--uilo-col-sm-span, var(--uilo-col-span)) / 24 * 100%);
+    max-width: calc(var(--uilo-col-sm-span, var(--uilo-col-span)) / 24 * 100%);
+    margin-left: calc(var(--uilo-col-sm-offset, var(--uilo-col-offset)) / 24 * 100%);
+    left: calc(var(--uilo-col-sm-push, var(--uilo-col-push)) / 24 * 100%);
+    right: calc(var(--uilo-col-sm-pull, var(--uilo-col-pull)) / 24 * 100%);
+  }
+}
+
+@media (width >= 992px) {
+  .u-grid-col {
+    flex-basis: calc(var(--uilo-col-md-span, var(--uilo-col-span)) / 24 * 100%);
+    max-width: calc(var(--uilo-col-md-span, var(--uilo-col-span)) / 24 * 100%);
+    margin-left: calc(var(--uilo-col-md-offset, var(--uilo-col-offset)) / 24 * 100%);
+    left: calc(var(--uilo-col-md-push, var(--uilo-col-push)) / 24 * 100%);
+    right: calc(var(--uilo-col-md-pull, var(--uilo-col-pull)) / 24 * 100%);
+  }
+}
+
+@media (width >= 1200px) {
+  .u-grid-col {
+    flex-basis: calc(var(--uilo-col-lg-span, var(--uilo-col-span)) / 24 * 100%);
+    max-width: calc(var(--uilo-col-lg-span, var(--uilo-col-span)) / 24 * 100%);
+    margin-left: calc(var(--uilo-col-lg-offset, var(--uilo-col-offset)) / 24 * 100%);
+    left: calc(var(--uilo-col-lg-push, var(--uilo-col-push)) / 24 * 100%);
+    right: calc(var(--uilo-col-lg-pull, var(--uilo-col-pull)) / 24 * 100%);
+  }
+}
+
+@media (width >= 1920px) {
+  .u-grid-col {
+    flex-basis: calc(var(--uilo-col-xl-span, var(--uilo-col-span)) / 24 * 100%);
+    max-width: calc(var(--uilo-col-xl-span, var(--uilo-col-span)) / 24 * 100%);
+    margin-left: calc(var(--uilo-col-xl-offset, var(--uilo-col-offset)) / 24 * 100%);
+    left: calc(var(--uilo-col-xl-push, var(--uilo-col-push)) / 24 * 100%);
+    right: calc(var(--uilo-col-xl-pull, var(--uilo-col-pull)) / 24 * 100%);
+  }
+}
+</style>

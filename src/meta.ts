@@ -3,8 +3,6 @@ export const meta = {
   name: 'UGrid',
   category: 'layout',
   since: '0.1.0',
-  i18n: {
-    'zh-CN': { title: '网格布局', description: '等宽自适应的网格容器。' },
-    'en-US': { title: 'Grid', description: 'Responsive grid container with equal columns.' },
-  },
+  title: '网格布局',
+  description: '24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。',
 } as const;

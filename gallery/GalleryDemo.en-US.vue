@@ -1,24 +1,36 @@
 <script setup lang="ts">
-import { UGrid } from '@uilo/kit-grid';
+import { UGrid, UGridCol } from '@uilo/kit-grid';
 </script>
 
 <template>
-  <UGrid :columns="3" gap="sm">
-    <span class="gallery-cell">1</span>
-    <span class="gallery-cell">2</span>
-    <span class="gallery-cell">3</span>
-  </UGrid>
+  <div class="gallery-demo">
+    <UGrid :gutter="6">
+      <UGridCol v-for="item in 6" :key="item" :span="8">
+        <div class="cell">{{ item }}</div>
+      </UGridCol>
+    </UGrid>
+  </div>
 </template>
 
 <style scoped>
-.gallery-cell {
+.gallery-demo {
+  box-sizing: border-box;
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-bg-accent);
-  color: var(--uilo-color-text-secondary);
+  height: 28px;
+  color: var(--uilo-color-brand-700);
+  background: var(--uilo-color-brand-100);
+  border: 1px solid var(--uilo-color-brand-200);
+  border-radius: var(--uilo-radius-sm);
   font-size: var(--uilo-font-size-12);
 }
 </style>
