@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-grid/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。
 

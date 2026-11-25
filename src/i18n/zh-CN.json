@@ -1,3 +1,5 @@
 {
+  "meta.title": "网格布局",
+  "meta.description": "24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。",
   "examples.FeaturesDemo": "间距、偏移与响应式"
 }

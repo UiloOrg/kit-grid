@@ -9,7 +9,7 @@ import type {
   GridResponsiveValue,
   Slots,
   UGridColProps,
-} from './grid.types';
+} from './UGrid.vue';
 
 const props = withDefaults(defineProps<UGridColProps>(), {
   span: 24,

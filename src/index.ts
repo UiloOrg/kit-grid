@@ -9,4 +9,4 @@ export type {
   Slots as GridSlots,
   UGridColProps,
   UGridProps,
-} from './grid.types';
+} from './UGrid.vue';
