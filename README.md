@@ -1,22 +1,22 @@
-# UGrid 网格布局
+# UGrid Grid
 
-简体中文 | [English](https://github.com/UiloOrg/kit-grid/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-grid/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。
+24-column responsive grid: rows control gutter and alignment, columns control span, offset, push, pull and breakpoints.
 
-- 分类：布局
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
+- Category：Layout
+- Since：0.1.0
+- Repository：[UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-grid
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -43,54 +43,54 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：间距、偏移与响应式
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Gutter, offset and responsive
 
 ## API
 
 ### UGrid
 
-#### 属性
+#### Props
 
-| 属性       | 类型          | 默认值    | 说明             |
-| ---------- | ------------- | --------- | ---------------- |
-| `gutter?`  | `number`      | `0`       | 列间距（px）。   |
-| `justify?` | `GridJustify` | `'start'` | 主轴对齐方式。   |
-| `align?`   | `GridAlign`   | `'top'`   | 交叉轴对齐方式。 |
-| `tag?`     | `string`      | `'div'`   | 根元素标签。     |
+| Prop       | Type          | Default   | Description           |
+| ---------- | ------------- | --------- | --------------------- |
+| `gutter?`  | `number`      | `0`       | Gutter in pixels.     |
+| `justify?` | `GridJustify` | `'start'` | Main-axis alignment.  |
+| `align?`   | `GridAlign`   | `'top'`   | Cross-axis alignment. |
+| `tag?`     | `string`      | `'div'`   | Root element tag.     |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明             |
-| --------- | ---- | ---------------- |
-| `default` | —    | 网格行或列内容。 |
+| Slot      | Payload | Description                 |
+| --------- | ------- | --------------------------- |
+| `default` | —       | Grid row or column content. |
 
 ### UGridCol
 
-#### 属性
+#### Props
 
-| 属性      | 类型                  | 默认值  | 说明                    |
-| --------- | --------------------- | ------- | ----------------------- |
-| `span?`   | `number`              | `24`    | 占据的栏数（0–24）。    |
-| `offset?` | `number`              | `0`     | 左侧偏移栏数。          |
-| `push?`   | `number`              | `0`     | 向右移动栏数。          |
-| `pull?`   | `number`              | `0`     | 向左移动栏数。          |
-| `xs?`     | `GridResponsiveValue` | `—`     | 超小屏（<768px）配置。  |
-| `sm?`     | `GridResponsiveValue` | `—`     | 小屏（≥768px）配置。    |
-| `md?`     | `GridResponsiveValue` | `—`     | 中屏（≥992px）配置。    |
-| `lg?`     | `GridResponsiveValue` | `—`     | 大屏（≥1200px）配置。   |
-| `xl?`     | `GridResponsiveValue` | `—`     | 超大屏（≥1920px）配置。 |
-| `tag?`    | `string`              | `'div'` | 根元素标签。            |
+| Prop      | Type                  | Default | Description                    |
+| --------- | --------------------- | ------- | ------------------------------ |
+| `span?`   | `number`              | `24`    | Column span (0–24).            |
+| `offset?` | `number`              | `0`     | Left offset in columns.        |
+| `push?`   | `number`              | `0`     | Push right in columns.         |
+| `pull?`   | `number`              | `0`     | Pull left in columns.          |
+| `xs?`     | `GridResponsiveValue` | `—`     | Extra small screens (<768px).  |
+| `sm?`     | `GridResponsiveValue` | `—`     | Small screens (≥768px).        |
+| `md?`     | `GridResponsiveValue` | `—`     | Medium screens (≥992px).       |
+| `lg?`     | `GridResponsiveValue` | `—`     | Large screens (≥1200px).       |
+| `xl?`     | `GridResponsiveValue` | `—`     | Extra large screens (≥1920px). |
+| `tag?`    | `string`              | `'div'` | Root element tag.              |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明             |
-| --------- | ---- | ---------------- |
-| `default` | —    | 网格行或列内容。 |
+| Slot      | Payload | Description                 |
+| --------- | ------- | --------------------------- |
+| `default` | —       | Grid row or column content. |
 
-### 类型定义
+### Type definitions
 
 #### `GridJustify`
 
@@ -120,9 +120,9 @@ number | GridResponsive;
 
 响应式列配置。
 
-| 字段      | 类型     | 默认值 | 说明           |
-| --------- | -------- | ------ | -------------- |
-| `span?`   | `number` | `—`    | 占据的栏数。   |
-| `offset?` | `number` | `—`    | 左侧偏移栏数。 |
-| `push?`   | `number` | `—`    | 向右移动栏数。 |
-| `pull?`   | `number` | `—`    | 向左移动栏数。 |
+| Field     | Type     | Default | Description    |
+| --------- | -------- | ------- | -------------- |
+| `span?`   | `number` | `—`     | 占据的栏数。   |
+| `offset?` | `number` | `—`     | 左侧偏移栏数。 |
+| `push?`   | `number` | `—`     | 向右移动栏数。 |
+| `pull?`   | `number` | `—`     | 向左移动栏数。 |
