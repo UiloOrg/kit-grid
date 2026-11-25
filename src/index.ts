@@ -7,6 +7,6 @@ export type {
   GridResponsive,
   GridResponsiveValue,
   Slots as GridSlots,
-  UGridColProps,
   UGridProps,
 } from './UGrid.vue';
+export type { UGridColProps } from './UGridCol.vue';

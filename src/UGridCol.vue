@@ -1,15 +1,50 @@
+<script lang="ts">
+/** 网格列属性。 */
+export interface UGridColProps {
+  /**
+   * 占据的栏数（0–24）。
+   * @default 24
+   */
+  span?: number;
+  /**
+   * 左侧偏移栏数。
+   * @default 0
+   */
+  offset?: number;
+  /**
+   * 向右移动栏数。
+   * @default 0
+   */
+  push?: number;
+  /**
+   * 向左移动栏数。
+   * @default 0
+   */
+  pull?: number;
+  /** 超小屏（<768px）配置。 */
+  xs?: GridResponsiveValue;
+  /** 小屏（≥768px）配置。 */
+  sm?: GridResponsiveValue;
+  /** 中屏（≥992px）配置。 */
+  md?: GridResponsiveValue;
+  /** 大屏（≥1200px）配置。 */
+  lg?: GridResponsiveValue;
+  /** 超大屏（≥1920px）配置。 */
+  xl?: GridResponsiveValue;
+  /**
+   * 根元素标签。
+   * @default 'div'
+   */
+  tag?: string;
+}
+</script>
+
 <script setup lang="ts">
 import { computed, inject, toValue, type CSSProperties } from 'vue';
 
 import { GRID_GUTTER, type GridGutter } from './grid-context';
 
-import type {
-  GridBreakpoint,
-  GridResponsive,
-  GridResponsiveValue,
-  Slots,
-  UGridColProps,
-} from './UGrid.vue';
+import type { GridBreakpoint, GridResponsive, GridResponsiveValue, Slots } from './UGrid.vue';
 
 const props = withDefaults(defineProps<UGridColProps>(), {
   span: 24,

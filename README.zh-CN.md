@@ -50,9 +50,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 ## API
 
-### UGrid
-
-#### 属性
+### 属性
 
 | 属性       | 类型          | 默认值    | 说明             |
 | ---------- | ------------- | --------- | ---------------- |
@@ -61,30 +59,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 | `align?`   | `GridAlign`   | `'top'`   | 交叉轴对齐方式。 |
 | `tag?`     | `string`      | `'div'`   | 根元素标签。     |
 
-#### 插槽
-
-| 插槽      | 参数 | 说明             |
-| --------- | ---- | ---------------- |
-| `default` | —    | 网格行或列内容。 |
-
-### UGridCol
-
-#### 属性
-
-| 属性      | 类型                  | 默认值  | 说明                    |
-| --------- | --------------------- | ------- | ----------------------- |
-| `span?`   | `number`              | `24`    | 占据的栏数（0–24）。    |
-| `offset?` | `number`              | `0`     | 左侧偏移栏数。          |
-| `push?`   | `number`              | `0`     | 向右移动栏数。          |
-| `pull?`   | `number`              | `0`     | 向左移动栏数。          |
-| `xs?`     | `GridResponsiveValue` | `—`     | 超小屏（<768px）配置。  |
-| `sm?`     | `GridResponsiveValue` | `—`     | 小屏（≥768px）配置。    |
-| `md?`     | `GridResponsiveValue` | `—`     | 中屏（≥992px）配置。    |
-| `lg?`     | `GridResponsiveValue` | `—`     | 大屏（≥1200px）配置。   |
-| `xl?`     | `GridResponsiveValue` | `—`     | 超大屏（≥1920px）配置。 |
-| `tag?`    | `string`              | `'div'` | 根元素标签。            |
-
-#### 插槽
+### 插槽
 
 | 插槽      | 参数 | 说明             |
 | --------- | ---- | ---------------- |
@@ -107,22 +82,3 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 ```ts
 'top' | 'middle' | 'bottom';
 ```
-
-#### `GridResponsiveValue`
-
-响应式值：数字等价于只设置 `span`。
-
-```ts
-number | GridResponsive;
-```
-
-#### `GridResponsive`
-
-响应式列配置。
-
-| 字段      | 类型     | 默认值 | 说明           |
-| --------- | -------- | ------ | -------------- |
-| `span?`   | `number` | `—`    | 占据的栏数。   |
-| `offset?` | `number` | `—`    | 左侧偏移栏数。 |
-| `push?`   | `number` | `—`    | 向右移动栏数。 |
-| `pull?`   | `number` | `—`    | 向左移动栏数。 |

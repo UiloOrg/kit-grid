@@ -50,9 +50,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 ## API
 
-### UGrid
-
-#### Props
+### Props
 
 | Prop       | Type          | Default   | Description           |
 | ---------- | ------------- | --------- | --------------------- |
@@ -61,30 +59,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 | `align?`   | `GridAlign`   | `'top'`   | Cross-axis alignment. |
 | `tag?`     | `string`      | `'div'`   | Root element tag.     |
 
-#### Slots
-
-| Slot      | Payload | Description                 |
-| --------- | ------- | --------------------------- |
-| `default` | —       | Grid row or column content. |
-
-### UGridCol
-
-#### Props
-
-| Prop      | Type                  | Default | Description                    |
-| --------- | --------------------- | ------- | ------------------------------ |
-| `span?`   | `number`              | `24`    | Column span (0–24).            |
-| `offset?` | `number`              | `0`     | Left offset in columns.        |
-| `push?`   | `number`              | `0`     | Push right in columns.         |
-| `pull?`   | `number`              | `0`     | Pull left in columns.          |
-| `xs?`     | `GridResponsiveValue` | `—`     | Extra small screens (<768px).  |
-| `sm?`     | `GridResponsiveValue` | `—`     | Small screens (≥768px).        |
-| `md?`     | `GridResponsiveValue` | `—`     | Medium screens (≥992px).       |
-| `lg?`     | `GridResponsiveValue` | `—`     | Large screens (≥1200px).       |
-| `xl?`     | `GridResponsiveValue` | `—`     | Extra large screens (≥1920px). |
-| `tag?`    | `string`              | `'div'` | Root element tag.              |
-
-#### Slots
+### Slots
 
 | Slot      | Payload | Description                 |
 | --------- | ------- | --------------------------- |
@@ -107,22 +82,3 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 ```ts
 'top' | 'middle' | 'bottom';
 ```
-
-#### `GridResponsiveValue`
-
-响应式值：数字等价于只设置 `span`。
-
-```ts
-number | GridResponsive;
-```
-
-#### `GridResponsive`
-
-响应式列配置。
-
-| Field     | Type     | Default | Description    |
-| --------- | -------- | ------- | -------------- |
-| `span?`   | `number` | `—`     | 占据的栏数。   |
-| `offset?` | `number` | `—`     | 左侧偏移栏数。 |
-| `push?`   | `number` | `—`     | 向右移动栏数。 |
-| `pull?`   | `number` | `—`     | 向左移动栏数。 |
