@@ -1,27 +1,51 @@
 <script lang="ts">
-/** 主轴对齐方式。 */
+/**
+ * 主轴对齐方式。
+ * @en Main-axis alignment.
+ */
 export type GridJustify =
   'start' | 'center' | 'end' | 'space-around' | 'space-between' | 'space-evenly';
 
-/** 交叉轴对齐方式。 */
+/**
+ * 交叉轴对齐方式。
+ * @en Cross-axis alignment.
+ */
 export type GridAlign = 'top' | 'middle' | 'bottom';
 
 /** 响应式断点。 */
 export type GridBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-/** 响应式列配置。 */
+/**
+ * 响应式列配置。
+ * @en Responsive column config.
+ */
 export interface GridResponsive {
-  /** 占据的栏数。 */
+  /**
+   * 占据的栏数。
+   * @en Number of columns spanned.
+   */
   span?: number;
-  /** 左侧偏移栏数。 */
+  /**
+   * 左侧偏移栏数。
+   * @en Number of columns offset from the left.
+   */
   offset?: number;
-  /** 向右移动栏数。 */
+  /**
+   * 向右移动栏数。
+   * @en Number of columns pushed to the right.
+   */
   push?: number;
-  /** 向左移动栏数。 */
+  /**
+   * 向左移动栏数。
+   * @en Number of columns pulled to the left.
+   */
   pull?: number;
 }
 
-/** 响应式值：数字等价于只设置 `span`。 */
+/**
+ * 响应式值：数字等价于只设置 `span`。
+ * @en Responsive value: a number is equivalent to setting only `span`.
+ */
 export type GridResponsiveValue = number | GridResponsive;
 
 /** 网格行属性。 */

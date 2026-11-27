@@ -9,6 +9,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-grid/blob/main/README.zh
 - Category：Layout
 - Since：0.1.0
 - Repository：[UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
+- Documentation：[uilo.dev/components/grid](https://uilo.dev/components/grid)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-grid
 ```
 
 ## Usage
+
+```ts
+import { UGrid } from '@uilo/kit-grid';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -43,14 +52,126 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 </style>
 ```
 
-## Examples
+### Gutter, offset and responsive
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Gutter, offset and responsive
+```vue
+<script setup lang="ts">
+import { UGrid, UGridCol } from '@uilo/kit-grid';
+</script>
+
+<template>
+  <div class="grid-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Gutter</h3>
+      <UGrid :gutter="20">
+        <UGridCol v-for="item in 4" :key="item" :span="6">
+          <div class="grid-cell">span 6</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Offset</h3>
+      <UGrid :gutter="20">
+        <UGridCol :span="6" :offset="6"><div class="grid-cell">offset 6</div></UGridCol>
+        <UGridCol :span="6"><div class="grid-cell">span 6</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Alignment</h3>
+      <UGrid :gutter="20" justify="center" align="middle" tag="section" class="align-demo">
+        <UGridCol :span="4"><div class="grid-cell">span 4</div></UGridCol>
+        <UGridCol :span="4"><div class="grid-cell grid-cell--tall">span 4</div></UGridCol>
+        <UGridCol :span="4"><div class="grid-cell">span 4</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Responsive</h3>
+      <UGrid :gutter="12">
+        <UGridCol
+          v-for="item in 4"
+          :key="item"
+          :xs="24"
+          :sm="12"
+          :md="{ span: 8, offset: 0 }"
+          :lg="6"
+          :xl="4"
+        >
+          <div class="grid-cell">Responsive column</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Push and pull</h3>
+      <UGrid :gutter="20">
+        <UGridCol :span="12" :push="12"><div class="grid-cell">push 12</div></UGridCol>
+        <UGridCol :span="12" :pull="12"><div class="grid-cell">pull 12</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Custom tags</h3>
+      <UGrid :gutter="20">
+        <UGridCol :span="12" tag="article">
+          <div class="grid-cell">article</div>
+        </UGridCol>
+        <UGridCol :span="12" tag="section">
+          <div class="grid-cell">section</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.grid-features {
+  display: grid;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.grid-cell {
+  padding: var(--uilo-space-3);
+  color: var(--uilo-color-brand-700);
+  text-align: center;
+  background: var(--uilo-color-brand-100);
+  border: 1px solid var(--uilo-color-brand-200);
+  border-radius: var(--uilo-radius-md);
+}
+
+.grid-cell--tall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+}
+
+.align-demo {
+  min-height: 96px;
+}
+</style>
+```
 
 ## API
 
-### Props
+### UGrid
+
+#### Props
 
 | Prop       | Type          | Default   | Description           |
 | ---------- | ------------- | --------- | --------------------- |
@@ -59,7 +180,30 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 | `align?`   | `GridAlign`   | `'top'`   | Cross-axis alignment. |
 | `tag?`     | `string`      | `'div'`   | Root element tag.     |
 
-### Slots
+#### Slots
+
+| Slot      | Payload | Description                 |
+| --------- | ------- | --------------------------- |
+| `default` | —       | Grid row or column content. |
+
+### UGridCol
+
+#### Props
+
+| Prop      | Type                  | Default | Description                    |
+| --------- | --------------------- | ------- | ------------------------------ |
+| `span?`   | `number`              | `24`    | Column span (0–24).            |
+| `offset?` | `number`              | `0`     | Left offset in columns.        |
+| `push?`   | `number`              | `0`     | Push right in columns.         |
+| `pull?`   | `number`              | `0`     | Pull left in columns.          |
+| `xs?`     | `GridResponsiveValue` | `—`     | Extra small screens (<768px).  |
+| `sm?`     | `GridResponsiveValue` | `—`     | Small screens (≥768px).        |
+| `md?`     | `GridResponsiveValue` | `—`     | Medium screens (≥992px).       |
+| `lg?`     | `GridResponsiveValue` | `—`     | Large screens (≥1200px).       |
+| `xl?`     | `GridResponsiveValue` | `—`     | Extra large screens (≥1920px). |
+| `tag?`    | `string`              | `'div'` | Root element tag.              |
+
+#### Slots
 
 | Slot      | Payload | Description                 |
 | --------- | ------- | --------------------------- |
@@ -69,7 +213,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 #### `GridJustify`
 
-主轴对齐方式。
+Main-axis alignment.
 
 ```ts
 'start' | 'center' | 'end' | 'space-around' | 'space-between' | 'space-evenly';
@@ -77,8 +221,27 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 #### `GridAlign`
 
-交叉轴对齐方式。
+Cross-axis alignment.
 
 ```ts
 'top' | 'middle' | 'bottom';
 ```
+
+#### `GridResponsiveValue`
+
+Responsive value: a number is equivalent to setting only `span`.
+
+```ts
+number | GridResponsive;
+```
+
+#### `GridResponsive`
+
+Responsive column config.
+
+| Field     | Type     | Default | Description                             |
+| --------- | -------- | ------- | --------------------------------------- |
+| `span?`   | `number` | `—`     | Number of columns spanned.              |
+| `offset?` | `number` | `—`     | Number of columns offset from the left. |
+| `push?`   | `number` | `—`     | Number of columns pushed to the right.  |
+| `pull?`   | `number` | `—`     | Number of columns pulled to the left.   |
