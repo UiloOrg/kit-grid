@@ -56,6 +56,24 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
     </section>
 
     <section class="demo-item">
+      <h3 class="demo-item__title">Vertical gutter</h3>
+      <UGrid :gutter="[16, 16]">
+        <UGridCol v-for="item in 8" :key="item" :span="6">
+          <div class="grid-cell">span 6</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Column order</h3>
+      <UGrid :gutter="12">
+        <UGridCol :span="8" :order="3"><div class="grid-cell">order 3</div></UGridCol>
+        <UGridCol :span="8" :order="1"><div class="grid-cell">order 1</div></UGridCol>
+        <UGridCol :span="8" :order="2"><div class="grid-cell">order 2</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
       <h3 class="demo-item__title">Custom tags</h3>
       <UGrid :gutter="20">
         <UGridCol :span="12" tag="article">

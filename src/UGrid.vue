@@ -40,6 +40,11 @@ export interface GridResponsive {
    * @en Number of columns pulled to the left.
    */
   pull?: number;
+  /**
+   * 栅格顺序。
+   * @en Grid order.
+   */
+  order?: number;
 }
 
 /**
@@ -51,10 +56,10 @@ export type GridResponsiveValue = number | GridResponsive;
 /** 网格行属性。 */
 export interface UGridProps {
   /**
-   * 列间距（px）。
+   * 列间距（px）；数组形式为 `[水平, 垂直]`。
    * @default 0
    */
-  gutter?: number;
+  gutter?: number | [horizontal: number, vertical: number];
   /**
    * 主轴对齐方式。
    * @default 'start'
@@ -65,6 +70,12 @@ export interface UGridProps {
    * @default 'top'
    */
   align?: GridAlign;
+  /**
+   * 是否自动换行。
+   * @default true
+   * @en Whether columns wrap.
+   */
+  wrap?: boolean;
   /**
    * 根元素标签。
    * @default 'div'
@@ -88,6 +99,7 @@ const props = withDefaults(defineProps<UGridProps>(), {
   gutter: 0,
   justify: 'start',
   align: 'top',
+  wrap: true,
   tag: 'div',
 });
 defineSlots<Slots>();
@@ -106,16 +118,25 @@ const ALIGN = {
   bottom: 'flex-end',
 } as const;
 
+const gutterPair = computed<[number, number]>(() =>
+  Array.isArray(props.gutter) ? props.gutter : [props.gutter, 0],
+);
+
 provide(
   GRID_GUTTER,
-  computed(() => props.gutter),
+  computed(() => ({
+    x: gutterPair.value[0],
+    y: gutterPair.value[1],
+  })),
 );
 
 const rowStyle = computed<CSSProperties>(() => {
-  const half = props.gutter / 2;
+  const half = gutterPair.value[0] / 2;
   return {
     marginLeft: `-${half}px`,
     marginRight: `-${half}px`,
+    rowGap: `${gutterPair.value[1]}px`,
+    flexWrap: props.wrap ? 'wrap' : 'nowrap',
     justifyContent: JUSTIFY[props.justify],
     alignItems: ALIGN[props.align],
   };

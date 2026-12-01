@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-grid/blob/main/README.zh
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-24-column responsive grid: rows control gutter and alignment, columns control span, offset, push, pull and breakpoints.
+24-column responsive grid: rows control gutter, alignment and wrapping; columns control span, offset, push, pull, order and breakpoints.
 
 - Category：Layout
 - Since：0.1.0
@@ -52,7 +52,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 </style>
 ```
 
-### Gutter, offset and responsive
+### Gutter, offset, order and responsive
 
 ```vue
 <script setup lang="ts">
@@ -109,6 +109,24 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
       <UGrid :gutter="20">
         <UGridCol :span="12" :push="12"><div class="grid-cell">push 12</div></UGridCol>
         <UGridCol :span="12" :pull="12"><div class="grid-cell">pull 12</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Vertical gutter</h3>
+      <UGrid :gutter="[16, 16]">
+        <UGridCol v-for="item in 8" :key="item" :span="6">
+          <div class="grid-cell">span 6</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Column order</h3>
+      <UGrid :gutter="12">
+        <UGridCol :span="8" :order="3"><div class="grid-cell">order 3</div></UGridCol>
+        <UGridCol :span="8" :order="1"><div class="grid-cell">order 1</div></UGridCol>
+        <UGridCol :span="8" :order="2"><div class="grid-cell">order 2</div></UGridCol>
       </UGrid>
     </section>
 
@@ -173,12 +191,13 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 #### Props
 
-| Prop       | Type          | Default   | Description           |
-| ---------- | ------------- | --------- | --------------------- |
-| `gutter?`  | `number`      | `0`       | Gutter in pixels.     |
-| `justify?` | `GridJustify` | `'start'` | Main-axis alignment.  |
-| `align?`   | `GridAlign`   | `'top'`   | Cross-axis alignment. |
-| `tag?`     | `string`      | `'div'`   | Root element tag.     |
+| Prop       | Type                                               | Default   | Description                                              |
+| ---------- | -------------------------------------------------- | --------- | -------------------------------------------------------- |
+| `gutter?`  | `number \| [horizontal: number, vertical: number]` | `0`       | Gutter in pixels; an array means [horizontal, vertical]. |
+| `justify?` | `GridJustify`                                      | `'start'` | Main-axis alignment.                                     |
+| `align?`   | `GridAlign`                                        | `'top'`   | Cross-axis alignment.                                    |
+| `wrap?`    | `boolean`                                          | `true`    | Whether columns wrap.                                    |
+| `tag?`     | `string`                                           | `'div'`   | Root element tag.                                        |
 
 #### Slots
 
@@ -196,6 +215,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 | `offset?` | `number`              | `0`     | Left offset in columns.        |
 | `push?`   | `number`              | `0`     | Push right in columns.         |
 | `pull?`   | `number`              | `0`     | Pull left in columns.          |
+| `order?`  | `number`              | `0`     | Grid order.                    |
 | `xs?`     | `GridResponsiveValue` | `—`     | Extra small screens (<768px).  |
 | `sm?`     | `GridResponsiveValue` | `—`     | Small screens (≥768px).        |
 | `md?`     | `GridResponsiveValue` | `—`     | Medium screens (≥992px).       |
@@ -245,3 +265,4 @@ Responsive column config.
 | `offset?` | `number` | `—`     | Number of columns offset from the left. |
 | `push?`   | `number` | `—`     | Number of columns pushed to the right.  |
 | `pull?`   | `number` | `—`     | Number of columns pulled to the left.   |
+| `order?`  | `number` | `—`     | Grid order.                             |

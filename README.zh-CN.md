@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。
+24 栏响应式网格：行控制间距、对齐与换行，列控制跨栏、偏移、移动、顺序与断点。
 
 - 分类：布局
 - 起始版本：0.1.0
@@ -52,7 +52,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 </style>
 ```
 
-### 间距、偏移与响应式
+### 间距、偏移、顺序与响应式
 
 ```vue
 <script setup lang="ts">
@@ -109,6 +109,24 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
       <UGrid :gutter="20">
         <UGridCol :span="12" :push="12"><div class="grid-cell">push 12</div></UGridCol>
         <UGridCol :span="12" :pull="12"><div class="grid-cell">pull 12</div></UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">垂直间距</h3>
+      <UGrid :gutter="[16, 16]">
+        <UGridCol v-for="item in 8" :key="item" :span="6">
+          <div class="grid-cell">span 6</div>
+        </UGridCol>
+      </UGrid>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">列顺序</h3>
+      <UGrid :gutter="12">
+        <UGridCol :span="8" :order="3"><div class="grid-cell">order 3</div></UGridCol>
+        <UGridCol :span="8" :order="1"><div class="grid-cell">order 1</div></UGridCol>
+        <UGridCol :span="8" :order="2"><div class="grid-cell">order 2</div></UGridCol>
       </UGrid>
     </section>
 
@@ -173,12 +191,13 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 
 #### 属性
 
-| 属性       | 类型          | 默认值    | 说明             |
-| ---------- | ------------- | --------- | ---------------- |
-| `gutter?`  | `number`      | `0`       | 列间距（px）。   |
-| `justify?` | `GridJustify` | `'start'` | 主轴对齐方式。   |
-| `align?`   | `GridAlign`   | `'top'`   | 交叉轴对齐方式。 |
-| `tag?`     | `string`      | `'div'`   | 根元素标签。     |
+| 属性       | 类型                                               | 默认值    | 说明                                      |
+| ---------- | -------------------------------------------------- | --------- | ----------------------------------------- |
+| `gutter?`  | `number \| [horizontal: number, vertical: number]` | `0`       | 列间距（px）；数组形式为 `[水平, 垂直]`。 |
+| `justify?` | `GridJustify`                                      | `'start'` | 主轴对齐方式。                            |
+| `align?`   | `GridAlign`                                        | `'top'`   | 交叉轴对齐方式。                          |
+| `wrap?`    | `boolean`                                          | `true`    | 是否自动换行。                            |
+| `tag?`     | `string`                                           | `'div'`   | 根元素标签。                              |
 
 #### 插槽
 
@@ -196,6 +215,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 | `offset?` | `number`              | `0`     | 左侧偏移栏数。          |
 | `push?`   | `number`              | `0`     | 向右移动栏数。          |
 | `pull?`   | `number`              | `0`     | 向左移动栏数。          |
+| `order?`  | `number`              | `0`     | 栅格顺序。              |
 | `xs?`     | `GridResponsiveValue` | `—`     | 超小屏（<768px）配置。  |
 | `sm?`     | `GridResponsiveValue` | `—`     | 小屏（≥768px）配置。    |
 | `md?`     | `GridResponsiveValue` | `—`     | 中屏（≥992px）配置。    |
@@ -245,3 +265,4 @@ number | GridResponsive;
 | `offset?` | `number` | `—`    | 左侧偏移栏数。 |
 | `push?`   | `number` | `—`    | 向右移动栏数。 |
 | `pull?`   | `number` | `—`    | 向左移动栏数。 |
+| `order?`  | `number` | `—`    | 栅格顺序。     |

@@ -1,5 +1,22 @@
 {
   "meta.title": "网格布局",
-  "meta.description": "24 栏响应式网格：行控制间距与对齐，列控制跨栏、偏移、移动与断点。",
-  "examples.FeaturesDemo": "间距、偏移与响应式"
+  "meta.description": "24 栏响应式网格：行控制间距、对齐与换行，列控制跨栏、偏移、移动、顺序与断点。",
+  "props.gutter": "列间距（px）；数组形式为 [水平, 垂直]。",
+  "props.justify": "主轴对齐方式。",
+  "props.align": "交叉轴对齐方式。",
+  "props.wrap": "是否自动换行。",
+  "props.tag": "根元素标签。",
+  "props.span": "占据的栏数（0–24）。",
+  "props.offset": "左侧偏移栏数。",
+  "props.push": "向右移动栏数。",
+  "props.pull": "向左移动栏数。",
+  "props.order": "栅格顺序。",
+  "props.xs": "超小屏（<768px）配置。",
+  "props.sm": "小屏（≥768px）配置。",
+  "props.md": "中屏（≥992px）配置。",
+  "props.lg": "大屏（≥1200px）配置。",
+  "props.xl": "超大屏（≥1920px）配置。",
+  "slots.default": "网格行或列内容。",
+  "examples.BasicDemo": "基础用法",
+  "examples.FeaturesDemo": "间距、偏移、顺序与响应式"
 }
