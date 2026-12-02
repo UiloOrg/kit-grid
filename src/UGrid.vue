@@ -91,17 +91,19 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, provide, type CSSProperties } from 'vue';
 
 import { GRID_GUTTER } from './grid-context';
 
-const props = withDefaults(defineProps<UGridProps>(), {
+const rawProps = withDefaults(defineProps<UGridProps>(), {
   gutter: 0,
   justify: 'start',
   align: 'top',
   wrap: true,
   tag: 'div',
 });
+const props = useComponentProps('UGrid', rawProps);
 defineSlots<Slots>();
 
 const JUSTIFY = {

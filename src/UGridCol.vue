@@ -46,13 +46,14 @@ export interface UGridColProps {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, inject, toValue, type CSSProperties } from 'vue';
 
 import { GRID_GUTTER, type GridGutter } from './grid-context';
 
 import type { GridBreakpoint, GridResponsive, GridResponsiveValue, Slots } from './UGrid.vue';
 
-const props = withDefaults(defineProps<UGridColProps>(), {
+const rawProps = withDefaults(defineProps<UGridColProps>(), {
   span: 24,
   offset: 0,
   push: 0,
@@ -60,6 +61,7 @@ const props = withDefaults(defineProps<UGridColProps>(), {
   order: 0,
   tag: 'div',
 });
+const props = useComponentProps('UGridCol', rawProps);
 defineSlots<Slots>();
 
 const gutter = inject<GridGutter>(GRID_GUTTER, { x: 0, y: 0 });
