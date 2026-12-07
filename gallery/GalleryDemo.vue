@@ -15,7 +15,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
 <style scoped>
 .gallery-demo {
   box-sizing: border-box;
-  width: 180px;
+  width: calc(180 * var(--uilo-unit));
   padding: var(--uilo-space-3);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
@@ -26,10 +26,10 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: var(--uilo-size-28);
   color: var(--uilo-color-brand-700);
   background: var(--uilo-color-brand-100);
-  border: 1px solid var(--uilo-color-brand-200);
+  border: var(--uilo-size-1) solid var(--uilo-color-brand-200);
   border-radius: var(--uilo-radius-sm);
   font-size: var(--uilo-font-size-12);
 }
