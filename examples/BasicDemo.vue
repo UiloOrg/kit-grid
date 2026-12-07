@@ -16,7 +16,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
   color: var(--uilo-color-brand-700);
   text-align: center;
   background: var(--uilo-color-brand-100);
-  border: 1px solid var(--uilo-color-brand-200);
+  border: var(--uilo-size-1) solid var(--uilo-color-brand-200);
   border-radius: var(--uilo-radius-md);
 }
 </style>

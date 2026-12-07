@@ -74,8 +74,8 @@ const colStyle = computed<CSSProperties>(() => {
   const currentGutter = toValue(gutter);
   const half = currentGutter.x / 2;
   const style: Record<string, string | number> = {
-    paddingLeft: `${half}px`,
-    paddingRight: `${half}px`,
+    paddingLeft: `calc(${half} * var(--uilo-unit))`,
+    paddingRight: `calc(${half} * var(--uilo-unit))`,
     '--uilo-col-span': clamp(props.span),
     '--uilo-col-offset': clamp(props.offset),
     '--uilo-col-push': clamp(props.push),

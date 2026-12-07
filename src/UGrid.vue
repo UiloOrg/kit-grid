@@ -135,9 +135,9 @@ provide(
 const rowStyle = computed<CSSProperties>(() => {
   const half = gutterPair.value[0] / 2;
   return {
-    marginLeft: `-${half}px`,
-    marginRight: `-${half}px`,
-    rowGap: `${gutterPair.value[1]}px`,
+    marginLeft: `calc(-1 * ${half} * var(--uilo-unit))`,
+    marginRight: `calc(-1 * ${half} * var(--uilo-unit))`,
+    rowGap: `calc(${gutterPair.value[1]} * var(--uilo-unit))`,
     flexWrap: props.wrap ? 'wrap' : 'nowrap',
     justifyContent: JUSTIFY[props.justify],
     alignItems: ALIGN[props.align],

@@ -20,7 +20,7 @@ describe('UGrid', () => {
     );
     const node = wrapper.find('.u-grid');
     expect(node.element.tagName).toBe('SECTION');
-    expect(node.attributes('style')).toContain('margin-left: -10px');
+    expect(node.attributes('style')).toContain('margin-left: calc(-1 * 10 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('justify-content: center');
     expect(node.attributes('style')).toContain('align-items: center');
   });
@@ -28,8 +28,8 @@ describe('UGrid', () => {
   it('支持垂直间距与不换行', () => {
     const wrapper = mount(UGrid, { props: { gutter: [16, 24], wrap: false } });
     const node = wrapper.find('.u-grid');
-    expect(node.attributes('style')).toContain('margin-left: -8px');
-    expect(node.attributes('style')).toContain('row-gap: 24px');
+    expect(node.attributes('style')).toContain('margin-left: calc(-1 * 8 * var(--uilo-unit))');
+    expect(node.attributes('style')).toContain('row-gap: calc(24 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('flex-wrap: nowrap');
   });
 
@@ -37,7 +37,7 @@ describe('UGrid', () => {
     const wrapper = row({ gutter: 20 }, { span: 6 });
     const node = wrapper.find('.u-grid-col');
     expect(node.element.tagName).toBe('DIV');
-    expect(node.attributes('style')).toContain('padding-left: 10px');
+    expect(node.attributes('style')).toContain('padding-left: calc(10 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('--uilo-col-span: 6');
     expect(node.attributes('style')).toContain('--uilo-col-offset: 0');
   });
