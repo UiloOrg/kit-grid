@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UGrid Grid
 
 English | [简体中文](https://github.com/UiloOrg/kit-grid/blob/main/README.zh-CN.md)
@@ -46,7 +53,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
   color: var(--uilo-color-brand-700);
   text-align: center;
   background: var(--uilo-color-brand-100);
-  border: 1px solid var(--uilo-color-brand-200);
+  border: var(--uilo-size-1) solid var(--uilo-color-brand-200);
   border-radius: var(--uilo-radius-md);
 }
 </style>
@@ -168,7 +175,7 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
   color: var(--uilo-color-brand-700);
   text-align: center;
   background: var(--uilo-color-brand-100);
-  border: 1px solid var(--uilo-color-brand-200);
+  border: var(--uilo-size-1) solid var(--uilo-color-brand-200);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -176,11 +183,11 @@ import { UGrid, UGridCol } from '@uilo/kit-grid';
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 64px;
+  min-height: calc(64 * var(--uilo-unit));
 }
 
 .align-demo {
-  min-height: 96px;
+  min-height: var(--uilo-size-96);
 }
 </style>
 ```

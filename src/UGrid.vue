@@ -92,6 +92,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, provide, type CSSProperties } from 'vue';
 
 import { GRID_GUTTER } from './grid-context';
@@ -135,9 +136,9 @@ provide(
 const rowStyle = computed<CSSProperties>(() => {
   const half = gutterPair.value[0] / 2;
   return {
-    marginLeft: `calc(-1 * ${half} * var(--uilo-unit))`,
-    marginRight: `calc(-1 * ${half} * var(--uilo-unit))`,
-    rowGap: `calc(${gutterPair.value[1]} * var(--uilo-unit))`,
+    marginLeft: px(-half),
+    marginRight: px(-half),
+    rowGap: px(gutterPair.value[1]),
     flexWrap: props.wrap ? 'wrap' : 'nowrap',
     justifyContent: JUSTIFY[props.justify],
     alignItems: ALIGN[props.align],

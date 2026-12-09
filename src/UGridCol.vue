@@ -47,6 +47,7 @@ export interface UGridColProps {
 
 <script setup lang="ts">
 import { useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, inject, toValue, type CSSProperties } from 'vue';
 
 import { GRID_GUTTER, type GridGutter } from './grid-context';
@@ -74,8 +75,8 @@ const colStyle = computed<CSSProperties>(() => {
   const currentGutter = toValue(gutter);
   const half = currentGutter.x / 2;
   const style: Record<string, string | number> = {
-    paddingLeft: `calc(${half} * var(--uilo-unit))`,
-    paddingRight: `calc(${half} * var(--uilo-unit))`,
+    paddingLeft: px(half),
+    paddingRight: px(half),
     '--uilo-col-span': clamp(props.span),
     '--uilo-col-offset': clamp(props.offset),
     '--uilo-col-push': clamp(props.push),

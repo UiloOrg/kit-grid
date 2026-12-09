@@ -20,7 +20,7 @@ describe('UGrid', () => {
     );
     const node = wrapper.find('.u-grid');
     expect(node.element.tagName).toBe('SECTION');
-    expect(node.attributes('style')).toContain('margin-left: calc(-1 * 10 * var(--uilo-unit))');
+    expect(node.attributes('style')).toContain('margin-left: calc(-10 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('justify-content: center');
     expect(node.attributes('style')).toContain('align-items: center');
   });
@@ -28,7 +28,7 @@ describe('UGrid', () => {
   it('支持垂直间距与不换行', () => {
     const wrapper = mount(UGrid, { props: { gutter: [16, 24], wrap: false } });
     const node = wrapper.find('.u-grid');
-    expect(node.attributes('style')).toContain('margin-left: calc(-1 * 8 * var(--uilo-unit))');
+    expect(node.attributes('style')).toContain('margin-left: calc(-8 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('row-gap: calc(24 * var(--uilo-unit))');
     expect(node.attributes('style')).toContain('flex-wrap: nowrap');
   });
