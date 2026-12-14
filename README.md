@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-grid/blob/main/README.zh
 
 24-column responsive grid: rows control gutter, alignment and wrapping; columns control span, offset, push, pull, order and breakpoints.
 
-- Category：Layout
-- Since：0.1.0
-- Repository：[UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
-- Documentation：[uilo.dev/components/grid](https://uilo.dev/components/grid)
+- Category: Layout
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
+- Documentation: [uiloorg.github.io/kit/components/grid](https://uiloorg.github.io/kit/components/grid)
 
 ## Install
 

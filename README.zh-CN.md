@@ -16,7 +16,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-grid](https://github.com/UiloOrg/kit-grid)
-- 文档：[uilo.dev/zh-CN/components/grid](https://uilo.dev/zh-CN/components/grid)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/grid](https://uiloorg.github.io/kit/zh-CN/components/grid)
 
 ## 安装
 
