@@ -16,7 +16,7 @@ test('grid：间距、偏移、顺序、响应式与自定义标签', async ({ p
     .locator('.demo-item')
     .filter({ hasText: '垂直间距' })
     .locator('.u-grid');
-  await expect(vertical).toHaveAttribute('style', /row-gap: 16px/);
+  await expect(vertical).toHaveAttribute('style', /row-gap: calc\(16 \* var\(--uilo-unit\)\)/);
   const order = features.locator('.demo-item').filter({ hasText: '列顺序' }).locator('.u-grid-col');
   await expect(order.nth(0)).toHaveAttribute('style', /--uilo-col-order: 3/);
   await expect(order.nth(1)).toHaveAttribute('style', /--uilo-col-order: 1/);
