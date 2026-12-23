@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-grid/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 24 栏响应式网格：行控制间距、对齐与换行，列控制跨栏、偏移、移动、顺序与断点。
 
 - 分类：布局
