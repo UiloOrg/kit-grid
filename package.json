@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-grid",
   "version": "1.0.0",
-  "description": "Uilo base-vue 网格布局组件",
+  "description": "Grid layout component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
